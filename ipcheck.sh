@@ -204,9 +204,11 @@ function ip_check_ipapico() {
 }
 
 function ip_check_ip2location() {
-    local api_key="0d4f60641cd9b95ff5ac9b4d866a0655"
-    #TODO
-    local tmp=$(curl $curlArgs -${1} -A "$UA" -m 10 -SsL "https://api.ip2location.io/?key=${api_key}" 2>&1)
+    local api_url="https://api.ip2location.io/"
+    if [ -n "${IP2LOCATION_API_KEY:-}" ]; then
+        api_url="${api_url}?key=${IP2LOCATION_API_KEY}"
+    fi
+    local tmp=$(curl $curlArgs -${1} -A "$UA" -m 10 -SsL "$api_url" 2>&1)
     if [[ "$tmp" == "curl"* ]]; then
         echo -n -e "\r ip2location:\t\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
         return
